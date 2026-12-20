@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>光害知識互動問答</title>
+  <!-- 引入外部 CSS -->
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+<body>
+
+  <!-- 1. 登入畫面 -->
+  <div id="login-screen" class="card">
+    <h1>✨ 光害知識挑戰賽</h1>
+    <div class="hint">
+      預設帳號：<strong>user</strong> ｜ 預設密碼：<strong>1234</strong>
+    </div>
+    <div class="input-group">
+      <label for="username">帳號</label>
+      <input type="text" id="username" placeholder="請輸入帳號" />
+    </div>
+    <div class="input-group">
+      <label for="password">密碼</label>
+      <input type="password" id="password" placeholder="請輸入密碼" />
+    </div>
+    <button onclick="handleLogin()">登入開始測驗</button>
+    <div id="login-error" class="error-msg">帳號或密碼錯誤，請重新輸入！</div>
+  </div>
+
+  <!-- 2. 問答畫面 -->
+  <div id="quiz-screen" class="card hidden">
+    <div id="progress-text" class="progress">第 1 題 / 共 3 題</div>
+    <h2 id="question-text">題目載入中...</h2>
+    <div id="options-container"></div>
+    <div id="feedback-box" class="feedback"></div>
+    <button id="next-btn" class="hidden" onclick="nextQuestion()">下一題</button>
+  </div>
+
+  <!-- 3. 結尾畫面 -->
+  <div id="end-screen" class="card hidden">
+    <div class="thank-you-icon">🌌</div>
+    <h1>謝謝大家！</h1>
+    <p id="final-score" class="final-score-text">
+      測驗已完成，感謝您的參與！
+    </p>
+    <button onclick="restartQuiz()">重新開始</button>
+  </div>
+
+  <!-- 引入外部 JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
